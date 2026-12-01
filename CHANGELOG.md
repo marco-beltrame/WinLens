@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-01
+
 ### Added
 - On the overlay, <kbd>Ctrl</kbd> + <kbd>C</kbd> copies the whole translation, top to bottom.
 - Hold <kbd>Space</kbd> on the overlay to see the original text; release it to bring the
@@ -131,6 +133,7 @@ First public release.
 - Per-monitor-v2 DPI awareness and multi-monitor virtual-screen capture.
 - `--settings` and `--translate` command-line flags.
 
+[1.4.0]: https://github.com/marco-beltrame/WinLens/releases/tag/v1.4.0
 [1.3.0]: https://github.com/marco-beltrame/WinLens/releases/tag/v1.3.0
 [1.2.0]: https://github.com/marco-beltrame/WinLens/releases/tag/v1.2.0
 [1.1.1]: https://github.com/marco-beltrame/WinLens/releases/tag/v1.1.1
