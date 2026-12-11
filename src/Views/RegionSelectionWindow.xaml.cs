@@ -1,10 +1,12 @@
 using System;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using WinLens.Layout;
 using WinLens.Native;
 using DRectangle = System.Drawing.Rectangle;
 
@@ -24,11 +26,31 @@ public partial class RegionSelectionWindow : Window
 
     private Point? _dragStart;
 
+    // Built once per run, on first use. Windows' own crosshair inverts what is under it
+    // and fades to nothing over the grey of the dim layer (#47).
+    private static Cursor? _crosshair;
+
+    private static Cursor Crosshair()
+    {
+        if (_crosshair != null) return _crosshair;
+        try
+        {
+            using var stream = new MemoryStream(CrosshairCursor.Build());
+            _crosshair = new Cursor(stream, scaleWithDpi: true);
+        }
+        catch
+        {
+            _crosshair = Cursors.Cross;
+        }
+        return _crosshair;
+    }
+
     public DRectangle? SelectedRegion { get; private set; }
 
     public RegionSelectionWindow()
     {
         InitializeComponent();
+        Cursor = Crosshair();
 
         _virtualBounds = ScreenCapture.VirtualScreenBounds;
 

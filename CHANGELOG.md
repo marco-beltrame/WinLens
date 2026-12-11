@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Fixed
+- The crosshair for picking a region is now white with a dark outline, so it stays easy to
+  see over any page. The Windows crosshair it replaces faded out over light pages (#47).
+- Starting WinLens while it is already running no longer opens a second copy with its own
+  tray icon. The running copy opens its control panel instead, or translates with
+  `--translate` (#47).
+
 ## [1.4.0] - 2026-12-01
 
 ### Added

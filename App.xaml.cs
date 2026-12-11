@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
@@ -24,6 +25,17 @@ public partial class App : Application
 
     private MainWindow? _main;
 
+    // One WinLens per Windows session: a second copy would add a second tray icon and
+    // find its shortcuts already taken. Starting it again instead asks the running copy
+    // to open its control panel (or to translate, with --translate).
+    private const string InstanceName = @"Local\WinLens.Instance";
+    private const string ShowSignalName = @"Local\WinLens.ShowSettings";
+    private const string TranslateSignalName = @"Local\WinLens.Translate";
+
+    private static Mutex? _instance;
+    private EventWaitHandle? _showSignal, _translateSignal;
+    private RegisteredWaitHandle? _showWait, _translateWait;
+
     static App()
     {
         // Force per-monitor v2 DPI awareness before any HWND is created.
@@ -36,6 +48,23 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        bool translate = e.Args.Any(a => string.Equals(a, "--translate", StringComparison.OrdinalIgnoreCase));
+        bool settings = e.Args.Any(a => string.Equals(a, "--settings", StringComparison.OrdinalIgnoreCase));
+
+        _instance = new Mutex(initiallyOwned: true, InstanceName, out bool first);
+        if (!first)
+        {
+            if (settings || !translate) Signal(ShowSignalName);
+            if (translate) Signal(TranslateSignalName);
+            _instance.Dispose();
+            _instance = null;
+            Shutdown();
+            return;
+        }
+        // Created before anything slow, so a copy started right after this one finds them.
+        _showSignal = new EventWaitHandle(false, EventResetMode.AutoReset, ShowSignalName);
+        _translateSignal = new EventWaitHandle(false, EventResetMode.AutoReset, TranslateSignalName);
 
         // Capture every escape route so a crash leaves a trace instead of vanishing
         // silently (the app otherwise writes no log on failure).
@@ -56,12 +85,30 @@ public partial class App : Application
         ThemeManager.Follow(_main);
 
         // Allow a shortcut (or first launch) to open the settings window directly.
-        if (e.Args.Any(a => string.Equals(a, "--settings", StringComparison.OrdinalIgnoreCase)))
+        if (settings)
             _main.ShowSettings();
 
-        if (e.Args.Any(a => string.Equals(a, "--translate", StringComparison.OrdinalIgnoreCase)))
+        if (translate)
             _main.TranslateNow();
+
+        _showWait = OnSignal(_showSignal, () => _main?.ShowSettings());
+        _translateWait = OnSignal(_translateSignal, () => _main?.TranslateNow());
     }
+
+    private static void Signal(string name)
+    {
+        try
+        {
+            if (EventWaitHandle.TryOpenExisting(name, out var handle))
+                using (handle) handle.Set();
+        }
+        catch { /* the running copy is closing; nothing to tell it */ }
+    }
+
+    private RegisteredWaitHandle OnSignal(EventWaitHandle signal, Action action) =>
+        ThreadPool.RegisterWaitForSingleObject(signal,
+            (_, _) => Dispatcher.BeginInvoke(action),
+            null, Timeout.Infinite, executeOnlyOnce: false);
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
@@ -114,7 +161,16 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _showWait?.Unregister(null);
+        _translateWait?.Unregister(null);
+        _showSignal?.Dispose();
+        _translateSignal?.Dispose();
         _main?.Dispose();
+        if (_instance != null)
+        {
+            try { _instance.ReleaseMutex(); } catch { /* not owned on this thread */ }
+            _instance.Dispose();
+        }
         base.OnExit(e);
     }
 }

@@ -8,7 +8,6 @@
         ShowInTaskbar="False"
         ResizeMode="NoResize"
         WindowStartupLocation="Manual"
-        Cursor="Cross"
         UseLayoutRounding="True">
     <Canvas x:Name="Root" Background="Transparent">
         <Rectangle x:Name="DimTop"    Fill="#80000000"/>
