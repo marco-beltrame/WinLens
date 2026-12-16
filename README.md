@@ -119,13 +119,23 @@ Choose the engine under **Translation engine** in the control panel.
 
 | Engine | Setup | Where your text goes |
 |---|---|---|
-| **Google Translate** (default) | None | Google's servers, with MyMemory as a fallback |
+| **Google + MyMemory** (default) | None | Google's servers; lines Google can't translate go to MyMemory |
 | **LibreTranslate** | The address of a server, plus an API key for hosted ones | That server only |
 | **Local AI model** | An OpenAI-compatible server such as [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai), e.g. `http://localhost:11434/v1` | Your own PC |
 
-OCR always runs on your PC, and screenshots never leave it. Only the recognized text is sent to
-the engine you chose. With LibreTranslate or a local model nothing goes to Google unless you turn
-on **Use Google as a backup**. API keys are encrypted for your Windows account (DPAPI).
+OCR always runs on your PC, and screenshots never leave it. Text is sent only when you press a
+translate shortcut, and only the recognized text, to the engine you chose:
+
+- **Default engine:** the text goes to Google Translate
+  ([privacy policy](https://policies.google.com/privacy)). Lines Google can't translate, for
+  example when it is unreachable or rate-limiting, go to MyMemory, a service run by Translated
+  ([mymemory.translated.net](https://mymemory.translated.net/)).
+- **LibreTranslate or a local model:** the text goes only to that server, unless you turn on
+  **Use Google as a backup**, which sends the lines your server can't translate to Google and
+  MyMemory as above.
+
+WinLens itself collects nothing: no accounts, no analytics, no telemetry. API keys are encrypted
+for your Windows account (DPAPI).
 
 ## Installation
 
