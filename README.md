@@ -129,7 +129,8 @@ translate shortcut, and only the recognized text, to the engine you chose:
 - **Default engine:** the text goes to Google Translate
   ([privacy policy](https://policies.google.com/privacy)). Lines Google can't translate, for
   example when it is unreachable or rate-limiting, go to MyMemory, a service run by Translated
-  ([mymemory.translated.net](https://mymemory.translated.net/)).
+  ([terms and privacy](https://mymemory.translated.net/terms-and-conditions)). MyMemory keeps
+  the text it receives.
 - **LibreTranslate or a local model:** the text goes only to that server, unless you turn on
   **Use Google as a backup**, which sends the lines your server can't translate to Google and
   MyMemory as above.

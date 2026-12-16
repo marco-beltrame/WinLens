@@ -123,7 +123,7 @@
 
 OCR 始终在你的电脑上运行，截图不会离开电脑。只有在你按下翻译快捷键时，才会把识别出的文字发送给你选择的引擎：
 
-- **默认引擎：** 文字发送到 Google 翻译（[隐私政策](https://policies.google.com/privacy)）。Google 无法翻译的行（例如无法访问或被限流时）会发送到 Translated 公司运营的 MyMemory（[mymemory.translated.net](https://mymemory.translated.net/)）。
+- **默认引擎：** 文字发送到 Google 翻译（[隐私政策](https://policies.google.com/privacy)）。Google 无法翻译的行（例如无法访问或被限流时）会发送到 Translated 公司运营的 MyMemory（[条款与隐私](https://mymemory.translated.net/terms-and-conditions)），MyMemory 会保存它收到的文字。
 - **LibreTranslate 或本地模型：** 文字只发送到该服务器；除非打开「用 Google 作为备用」（Use Google as a backup），此时服务器无法翻译的行会像上面一样发送到 Google 和 MyMemory。
 
 WinLens 本身不收集任何数据：没有账户、没有统计、没有遥测。API 密钥会针对你的 Windows 账户加密保存（DPAPI）。
