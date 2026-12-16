@@ -223,7 +223,7 @@
                                               Style="{StaticResource ModernComboBox}"
                                               SelectionChanged="OnEngineChanged"
                                               AutomationProperties.Name="Translation engine">
-                                        <ComboBoxItem Tag="google" Content="Google Translate"/>
+                                        <ComboBoxItem Tag="google" Content="Google + MyMemory"/>
                                         <ComboBoxItem Tag="libretranslate" Content="LibreTranslate"/>
                                         <ComboBoxItem Tag="local-llm" Content="Local AI model"/>
                                     </ComboBox>
@@ -281,7 +281,7 @@
 
                                     <Border Style="{StaticResource RowLine}"/>
                                     <Grid Style="{StaticResource Row}" Background="Transparent"
-                                          ToolTip="For lines your server can't translate. Off keeps your text on your server.">
+                                          ToolTip="Sends lines your server can't translate to Google and MyMemory. Off keeps your text on your server.">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
