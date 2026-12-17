@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-17
+
 ### Changed
 - The default engine is now labelled "Google + MyMemory" in the settings, and the README's
   privacy section says plainly when text is sent to Google and when to MyMemory.
@@ -144,6 +146,7 @@ First public release.
 - Per-monitor-v2 DPI awareness and multi-monitor virtual-screen capture.
 - `--settings` and `--translate` command-line flags.
 
+[1.4.1]: https://github.com/marco-beltrame/WinLens/releases/tag/v1.4.1
 [1.4.0]: https://github.com/marco-beltrame/WinLens/releases/tag/v1.4.0
 [1.3.0]: https://github.com/marco-beltrame/WinLens/releases/tag/v1.3.0
 [1.2.0]: https://github.com/marco-beltrame/WinLens/releases/tag/v1.2.0
